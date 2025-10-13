@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -49,7 +48,6 @@ public class AIService {
             });
             requestBody.put("max_tokens", 1500);
             requestBody.put("temperature", 0.7);
-
             String response = webClient.post()
                     .uri("/chat/completions")
                     .contentType(MediaType.APPLICATION_JSON)
@@ -72,9 +70,6 @@ public class AIService {
                 "Вот результаты поиска:\n" + searchResults + "\n\n" +
                 "Проанализируй эти результаты и предоставь:\n" +
                 "1. Краткий ответ на вопрос\n" +
-                "2. Ключевые факты\n" +
-                "3. Дополнительную контекстную информацию\n" +
-                "4. Источники (если применимо)\n\n" +
                 "Ответ должен быть структурированным и информативным.";
     }
 

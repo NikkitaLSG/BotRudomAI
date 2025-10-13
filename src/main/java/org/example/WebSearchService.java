@@ -16,6 +16,7 @@ public class WebSearchService {
     private String searchEngineId;
 
     private WebClient webClient;
+
     private final ObjectMapper objectMapper;
 
     public WebSearchService() {
@@ -44,19 +45,16 @@ public class WebSearchService {
                     .block();
 
             return parseSearchResults(response);
-
         } catch (Exception e) {
             e.printStackTrace();
             return "⚠️ *Временные результаты поиска*\n\nИз-за ограничений API поиск временно работает в демо-режиме.\n\n*Запрос:* " + query + "\n\n*Пример найденной информации:*\nВ реальной реализации здесь будут результаты из Google Search API";
         }
     }
-
     private String parseSearchResults(String jsonResponse) {
         try {
             ObjectMapper mapper = new ObjectMapper();
             JsonNode root = mapper.readTree(jsonResponse);
             JsonNode items = root.path("items");
-
             if (!items.isArray() || items.size() == 0) {
                 return "По вашему запросу ничего не найдено.";
             }
@@ -68,13 +66,12 @@ public class WebSearchService {
                 String title = item.path("title").asText();
                 String snippet = item.path("snippet").asText();
                 String link = item.path("link").asText();
-
                 results.append("📌 **").append(title).append("**\n")
                         .append("📝 ").append(snippet).append("\n")
                         .append("🔗 ").append(link).append("\n\n");
             }
-
             return results.toString();
+
         } catch (Exception e) {
             e.printStackTrace();
             return "Не удалось обработать результаты поиска";
